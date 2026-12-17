@@ -1,0 +1,603 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>오른 건축상담</title>
+<meta name="description" content="전주 건축사사무소 오른의 무료 건축상담. 신축·증축·용도변경·대수선·위반건축물 등 궁금한 점을 남기시면 건축사가 확인 후 답변드립니다. 전화 063-224-1383.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#141414);--ink:light-dark(#1a1a1a,#ececec);--mute:light-dark(#6b6b6b,#a0a0a0);--line:light-dark(#e4e4e4,#2e2e2e);--soft:light-dark(#f4f6f6,#1c1f1f);--pri:light-dark(#1a8f88,#3cc4bb);--pris:light-dark(#e6f4f3,#14302e);--acc:light-dark(#c93a24,#ff7a63);--foot:light-dark(#232323,#0b0b0b)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans KR",system-ui,sans-serif;overflow-x:clip;word-break:keep-all}
+a{color:var(--pri)}
+img{max-width:100%}
+.band{padding-block:clamp(32px,5vw,72px);padding-inline:max(5vw,16px)}
+.in{max-width:1180px;margin:0 auto}
+h1{font-size:clamp(32px,4.6vw,50px);line-height:1.12;margin:0 0 16px;font-weight:700;letter-spacing:-.02em}
+h2{font-size:clamp(24px,3vw,34px);line-height:1.2;margin:0 0 10px;letter-spacing:-.01em}
+h3{font-size:18px;margin:0 0 8px}
+p{margin:0 0 12px}
+.mute{color:var(--mute)}
+.draft{background:var(--ink);color:var(--bg);font-size:13px;text-align:center;padding:8px 16px}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+header .in{display:flex;align-items:center;gap:16px;padding:10px max(5vw,16px);max-width:none}
+header img{height:34px;display:block}
+.lw{display:none}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .ll{display:none}:root:not([data-theme=light]) .lw{display:block}}
+[data-theme=dark] .ll{display:none}[data-theme=dark] .lw{display:block}
+nav{display:flex;gap:4px;margin-left:auto;overflow-x:auto}
+nav a{flex:none;color:var(--ink);text-decoration:none;padding:10px 12px;border-radius:8px;font-size:15px}
+nav a:hover{background:var(--soft)}
+nav a.cta{background:var(--pri);color:#fff}
+a.inb{flex:none;text-decoration:none;border-radius:8px;font-size:15px;border:2px solid var(--pri);color:var(--pri);font-weight:700;padding:8px 12px;white-space:nowrap}
+a.inb.new{background:var(--acc);border-color:var(--acc);color:#fff}
+a.inb[hidden]{display:none}
+.mbadge{display:inline-block;min-width:22px;margin-left:6px;padding:0 6px;border-radius:99px;background:var(--acc);color:#fff;font-size:14px;line-height:22px;text-align:center}
+#inbox .ibtop{display:flex;justify-content:space-between;align-items:center;gap:12px}
+@media(max-width:640px){nav a:not(.cta){display:none}}
+.hero{background:var(--pris)}
+.hero .in{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px);align-items:center}
+@media(max-width:860px){.hero .in{grid-template-columns:minmax(0,1fr)}}
+.lead{font-size:18px;color:var(--mute)}
+.news{font-size:14px;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 14px;margin-top:16px}
+.news b{color:var(--acc);margin-right:6px}
+.link{font:inherit;background:none;border:0;padding:0;color:var(--pri);text-decoration:underline;cursor:pointer;min-height:24px}
+.cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+@media(max-width:560px){.cards{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.card{font:inherit;color:inherit;text-align:left;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px;min-height:132px;cursor:pointer;display:flex;flex-direction:column;gap:10px;transition:border-color .15s,transform .15s}
+.card:hover{border-color:var(--pri);transform:translateY(-2px)}
+.card[aria-pressed=true]{border-color:var(--pri);box-shadow:0 0 0 2px var(--pri)}
+.card svg{width:40px;height:40px;stroke:var(--pri);fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.card b{font-size:16px;line-height:1.35}
+.card span{font-size:13px;color:var(--mute)}
+.unsure{grid-column:1/-1;min-height:0;flex-direction:row;align-items:center;justify-content:space-between;background:transparent;border-style:dashed}
+button:focus-visible,a:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
+.btn{font:inherit;font-weight:500;border:0;border-radius:10px;padding:12px 20px;min-height:44px;background:var(--pri);color:#fff;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+#guide{border-bottom:1px solid var(--line)}
+.steps{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 20px;padding:0;list-style:none;font-size:14px}
+.steps li{padding:6px 12px;border-radius:99px;background:var(--soft);color:var(--mute)}
+.steps li.on{background:var(--pri);color:#fff}
+.tasks{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0 24px}
+.tasks button{font:inherit;font-size:15px;min-height:44px;padding:10px 16px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--ink);cursor:pointer}
+.tasks button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.notice{border-left:3px solid var(--acc);background:var(--soft);padding:14px 16px;border-radius:0 10px 10px 0;font-size:15px;margin-bottom:20px}
+.res{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+@media(max-width:900px){.res{grid-template-columns:minmax(0,1fr)}}
+.res section{border:1px solid var(--line);border-radius:14px;padding:20px}
+.res h3{display:flex;align-items:center;gap:8px}
+.res h3 i{font-style:normal;width:26px;height:26px;border-radius:50%;background:var(--pris);color:var(--pri);display:grid;place-items:center;font-size:14px}
+.res ul{margin:0;padding-left:18px}
+.res li{margin-bottom:8px;font-size:15px}
+.res li small{display:block;color:var(--mute);font-size:13px}
+.law a{text-decoration:none;border-bottom:1px solid currentColor}
+.asof{font-size:13px;color:var(--mute);margin-top:12px}
+.tools{display:flex;flex-wrap:wrap;gap:8px 16px;font-size:14px;margin:16px 0 0}
+.next{display:flex;flex-wrap:wrap;gap:12px;align-items:center;margin-top:24px}
+.flow{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px;margin:24px 0 8px;list-style:none;padding:0}
+@media(max-width:860px){.flow{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.flow li{background:var(--soft);border-radius:10px;padding:14px 12px;font-size:14px}
+.flow li b{display:block;font-size:16px;margin-bottom:4px}
+.flow li.us{background:var(--pris)}
+.flow li.us b{color:var(--pri)}
+.legend{font-size:13px;color:var(--mute)}
+.faq{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 40px;margin-top:20px}
+@media(max-width:860px){.faq{grid-template-columns:minmax(0,1fr)}}
+details{border-top:1px solid var(--line);padding:4px 0}
+summary{cursor:pointer;font-weight:500;padding:12px 0;min-height:44px;list-style-position:outside}
+details p,details ol{font-size:15px;color:var(--ink)}
+.groups{display:flex;flex-wrap:wrap;gap:4px;padding:0;list-style:none;font-size:13px}
+.groups li{padding:4px 8px;border-radius:6px;background:var(--soft)}
+.groups li:not(:last-child)::after{content:" ›";color:var(--mute)}
+#ask{background:var(--soft)}
+.formgrid{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,4fr);gap:clamp(20px,4vw,48px);margin-top:20px}
+@media(max-width:860px){.formgrid{grid-template-columns:minmax(0,1fr)}}
+form{display:grid;gap:16px}
+label{font-weight:500;font-size:15px;display:block;margin-bottom:6px}
+input[type=text],input[type=tel],input[type=email],textarea,select{width:100%;font:inherit;font-size:16px;padding:12px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink)}
+textarea{min-height:180px;resize:vertical}
+.radio{display:flex;gap:16px;flex-wrap:wrap}
+.radio label{font-weight:400;display:flex;align-items:center;gap:6px;min-height:44px;margin:0}
+.consent{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:16px;font-size:14px}
+.consent dl{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:4px 12px;margin:0 0 12px}
+.consent dt{color:var(--mute)}
+.consent dd{margin:0}
+.consent label{display:flex;gap:8px;align-items:center;min-height:44px;margin:0}
+.blank{color:var(--acc);font-weight:500}
+.trust{background:var(--bg);border-radius:14px;padding:20px;border:1px solid var(--line);align-self:start}
+.trust dl{margin:0}
+.trust dt{font-size:13px;color:var(--mute);margin-top:12px}
+.trust dt:first-child{margin-top:0}
+.trust dd{margin:2px 0 0;font-weight:500}
+#done{display:none;border:1px solid var(--pri);background:var(--pris);border-radius:12px;padding:16px}
+.about .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,56px)}
+@media(max-width:860px){.about .in{grid-template-columns:minmax(0,1fr)}}
+.about ol{padding-left:20px;margin:0}
+.about li{margin-bottom:10px}
+footer{background:var(--foot);color:#d8d8d8;font-size:14px}
+footer a{color:#9fe0da}
+footer .in{display:grid;gap:12px}
+footer img{height:30px;width:auto}
+footer details{border-color:#3a3a3a}
+footer summary{color:#fff}
+footer details p{color:#d8d8d8}
+/* 60~70대·모바일 보완 */
+:root{--mute:light-dark(#555555,#b4b4b4)}
+body{font-size:18px;line-height:1.65}
+.draft{font-size:14px}
+.small{font-size:15px}
+.menu{display:none;font:inherit;font-size:17px;font-weight:500;min-height:48px;padding:0 16px;border:1px solid var(--line);border-radius:10px;background:var(--bg);color:var(--ink);margin-left:auto;cursor:pointer}
+@media(max-width:640px){
+ .menu{display:block}
+ nav{display:none}
+ .navopen nav{display:flex;position:absolute;top:100%;left:0;right:0;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--line);padding:8px 16px 16px;box-shadow:0 12px 24px rgba(0,0,0,.08)}
+ .navopen nav a,.navopen nav a:not(.cta){display:block;font-size:19px;padding:14px 8px;border-bottom:1px solid var(--line);border-radius:0}
+ .navopen nav a.cta{border:0;border-radius:10px;text-align:center;margin-top:10px}
+}
+.btn.big{min-height:56px;font-size:18px;padding:14px 22px;border-radius:12px;justify-content:center}
+.btn.wide{width:100%}
+.call{display:grid;gap:10px;margin:22px 0 10px;max-width:440px}
+.call svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linejoin:round}
+.btn.ghost{background:var(--bg)}
+.callinfo{font-size:16px;margin:4px 0 0}
+.lead{font-size:19px;color:var(--ink)}
+.news{font-size:16px}
+.card b{font-size:18px}
+.card span{font-size:15px}
+.card{min-height:150px}
+.steps li{font-size:16px;padding:8px 14px}
+.tasks button{font-size:18px;min-height:56px;padding:12px 18px}
+.easy{background:var(--pris);border-radius:16px;padding:20px 22px;margin-bottom:16px}
+.easy h3{font-size:20px}
+.easy ol{font-size:19px;padding-left:24px;margin:0}
+.easy li{margin-bottom:8px}
+.easy .next{margin-top:16px}
+.notice{font-size:16px}
+.more summary{font-size:18px;padding:14px 16px;border:1px solid var(--line);border-radius:12px;background:var(--soft)}
+.more[open] summary{margin-bottom:16px}
+.res li{font-size:17px}
+.res li small{font-size:15px;color:var(--mute)}
+summary{font-size:18px}
+details p,details ol{font-size:17px}
+fieldset{border:0;padding:0;margin:0}
+legend,.fld>label{font-size:19px;font-weight:700;margin-bottom:10px;display:flex;gap:10px;align-items:center;padding:0}
+legend i,.fld>label i,.cs i{font-style:normal;flex:none;width:30px;height:30px;border-radius:50%;background:var(--pri);color:#fff;display:inline-grid;place-items:center;font-size:16px}
+.cs i{margin-right:8px;vertical-align:middle}
+.opt-t{font-weight:400;font-size:16px;color:var(--mute);flex-basis:100%;padding-left:40px;margin-top:-6px}
+.fld>label{flex-wrap:wrap}
+form[hidden],.chip[hidden]{display:none}
+.ex{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px;font-size:16px}
+.ex span{color:var(--mute)}
+.ex button{font:inherit;font-size:16px;min-height:44px;padding:8px 14px;border:1px solid var(--pri);color:var(--pri);background:var(--bg);border-radius:99px;cursor:pointer}
+.sum{display:grid;grid-template-columns:6em minmax(0,1fr);gap:6px 12px;background:var(--bg);border-radius:12px;padding:14px 16px;font-size:17px;margin:0 0 14px}
+.sum dt{color:var(--mute)}.sum dd{margin:0;white-space:pre-line;overflow-wrap:anywhere}
+.co{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 18px;margin:0;font-size:16px}
+.trust .tel{font-size:16px;margin-bottom:14px;padding-bottom:14px;border-bottom:1px solid var(--line)}
+.trust .tel a{display:block;font-size:26px;font-weight:700;text-decoration:none;color:var(--pri);line-height:1.3}
+.trust .tel span{display:block;color:var(--mute)}
+#ask h2{font-size:clamp(28px,4vw,40px)}
+#ask .sub{font-size:clamp(20px,2.6vw,24px);color:var(--pri);font-weight:600;margin:-4px 0 12px}
+.promise{font-size:clamp(24px,3.4vw,32px);line-height:1.35;font-weight:500;margin:16px 0 8px}
+.promise b{color:var(--pri)}
+#ask .formgrid{grid-template-columns:minmax(0,1fr);max-width:760px}
+.scope{color:var(--mute);margin:-8px 0 0}
+.scope h3{font-size:16px;margin:0 0 6px;color:var(--ink)}
+.scope ul{margin:0;padding-left:20px;font-size:15px;line-height:1.6}
+.scope li{margin-bottom:4px}.scope b{font-weight:500;color:var(--ink)}
+.live{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:12px 16px 6px;margin:0 0 28px;max-width:760px}
+.lh{display:flex;align-items:center;gap:8px;font-size:14px;margin-bottom:4px}
+.lh #liveN{margin-left:auto;color:var(--mute);font-size:14px}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--acc);animation:pulse 1.6s infinite}
+@keyframes pulse{50%{opacity:.25}}
+.lv{height:150px;overflow:hidden;position:relative}
+.lv ul{list-style:none;margin:0;padding:0}
+.lv li{height:50px;display:flex;flex-direction:column;justify-content:center;border-top:1px solid var(--line);padding:0 2px}
+.lv li .l1{display:flex;justify-content:space-between;gap:8px;font-size:14px}
+.lv li .l1 b{color:var(--pri)}
+.lv li .l1 span{color:var(--mute);font-size:12px;flex:none}
+.lv li .extag{background:var(--soft);color:var(--mute);border:1px solid var(--line);border-radius:99px;padding:0 7px;font-size:11px}
+.lnote{margin:4px 0 2px;font-size:12px;color:var(--mute)}
+.lv li .l2{color:var(--mute);font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+@media(prefers-reduced-motion:reduce){.dot{animation:none}.lv{height:auto;max-height:150px;overflow:auto}}
+#inbox{background:var(--soft);border-bottom:1px solid var(--line)}
+#inbox .st{font-weight:700;font-size:18px}
+#ibList{display:grid;gap:12px;max-width:860px}
+.ib{background:var(--bg);border:1px solid var(--line);border-left:5px solid var(--pri);border-radius:12px;padding:16px 18px}
+.ib.fin{border-left-color:var(--line);opacity:.75}
+.ibh{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:8px}
+.tag{font-size:14px;padding:4px 10px;border-radius:99px;background:var(--pris);color:var(--pri)}
+.fin .tag{background:var(--soft);color:var(--mute)}
+.ib dl{display:grid;grid-template-columns:6em minmax(0,1fr);gap:4px 12px;margin:0 0 12px;font-size:17px}
+.ib dt{color:var(--mute)}.ib dd{margin:0;white-space:pre-line;overflow-wrap:anywhere}
+.co dt{color:#a8a8a8}.co dd{margin:0;color:#f0f0f0}
+.co a{color:#9fe0da}
+.err{white-space:pre-line}
+.choice{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media(max-width:420px){.choice{grid-template-columns:minmax(0,1fr)}}
+.opt,.consent .opt{display:flex;gap:14px;align-items:center;border:2px solid var(--line);border-radius:12px;padding:14px 16px;min-height:64px;background:var(--bg);cursor:pointer;font-weight:400;margin:0}
+.opt:has(input:checked){border-color:var(--pri);background:var(--pris)}
+.opt input{width:28px;height:28px;accent-color:var(--pri);flex:none;margin:0}
+.opt b{font-size:18px}
+.opt small{display:block;font-size:15px;color:var(--mute)}
+input[type=text],input[type=tel],input[type=email],textarea{font-size:20px;min-height:60px;padding:14px 16px;border-width:2px}
+textarea{min-height:140px}
+.hint{font-size:16px;color:var(--mute);margin:0 0 8px}
+.err{color:var(--acc);font-weight:700;font-size:17px;margin:8px 0 0}
+.chip{display:flex;justify-content:space-between;align-items:center;gap:8px;background:var(--pris);border-radius:10px;padding:6px 6px 6px 14px;margin-bottom:10px;font-size:16px}
+.chip button{flex:none;min-height:44px;font:inherit;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:0 14px;cursor:pointer}
+.consent{font-size:17px;padding:18px}
+.consent .cs{margin-bottom:12px}
+.consent details{margin-top:12px;border:0}
+.consent summary{font-size:16px;color:var(--pri)}
+.consent dl{font-size:15px}
+form{gap:26px}
+#done{display:block;border:2px solid var(--pri);background:var(--pris);border-radius:16px;padding:24px}
+#done[hidden]{display:none}
+#done h3{font-size:24px}
+.big-t{font-size:20px;line-height:1.6}
+.trust .who{font-size:18px;margin-bottom:8px}
+.trust .who span{font-size:15px;color:var(--mute)}
+.trust .when{font-size:17px}
+.trust summary{font-size:16px}
+.trust dl{font-size:15px}
+@media(min-width:861px){.formgrid aside{order:2}}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .opt:has(input:checked){background:var(--pris)}}
+</style>
+</head>
+<body>
+<header><div class="in">
+<a href="#top" aria-label="오른 건축상담 처음으로"><img class="ll" src="img/logo-head.png" alt="건축사사무소 오른"><img class="lw" src="img/logo-head-w.png" alt="건축사사무소 오른"></a>
+<button type="button" class="menu" id="menuBtn" aria-expanded="false" aria-controls="nav">메뉴</button>
+<nav aria-label="주 메뉴" id="nav"><a href="#top">상황별 안내</a><a href="#flow">절차·자주 묻는 질문</a><a href="#about">사무소 소개</a><a class="cta" href="#ask">무료상담하기</a></nav>
+</div></header>
+
+<main id="top">
+<section class="band" id="ask"><div class="in">
+<div class="live" id="live" hidden aria-label="실시간 상담 현황"><div class="lh"><span class="dot" aria-hidden="true"></span><b>실시간 상담 현황</b></div><div class="lv" id="lv"><ul id="liveList"></ul></div></div>
+<h2>무료상담하기</h2>
+<p class="sub">비대면으로 편하게 문의하세요</p>
+<p>연락처, 주소, 상담 내용을 남겨 주세요.</p>
+<div class="formgrid">
+<form id="f" novalidate>
+<fieldset><legend><i>1</i>어떻게 연락받으시겠어요?</legend>
+<div class="choice">
+<label class="opt"><input type="radio" name="how" id="howTel" value="tel" checked><span><b>전화로 받기</b><small>전화번호만 적으면 됩니다</small></span></label>
+<label class="opt"><input type="radio" name="how" id="howMail" value="mail"><span><b>이메일로 받기</b><small>글로 자세히 남기고 싶을 때</small></span></label>
+</div></fieldset>
+<div class="fld"><label for="contact" id="cLabel"><i>2</i>연락받을 전화번호</label>
+<p class="hint" id="cHint">숫자만 입력해도 됩니다.</p>
+<input type="tel" id="contact" inputmode="tel" autocomplete="tel" aria-describedby="cHint cErr">
+<p class="err" id="cErr" hidden></p></div>
+<div class="fld"><label for="addr"><i>3</i>건물이나 땅의 주소</label>
+<p class="hint" id="aHint">지번이나 도로명까지 적어 주시면 그 땅의 조건을 미리 찾아보고 연락드립니다.</p>
+<input type="text" id="addr" autocomplete="street-address" placeholder="예: 전주시 덕진구 덕진동1가 123-4" aria-describedby="aHint adErr">
+<p class="err" id="adErr" hidden></p></div>
+<div class="fld"><label for="msg"><i>4</i>어떤 상담이 필요하세요?</label>
+<div class="chip" id="chip" hidden><span>고른 상황: <b id="chipTxt"></b></span><button type="button" id="chipX" aria-label="고른 상황 지우기">지우기</button></div>
+<p class="hint" id="mHint">하고 싶은 일과 지금 상황을 편하게 적어 주세요. <b>구체적으로 적어 주실수록 원하시는 답변을 받으실 수 있습니다.</b> (예: 건물 용도, 층수, 하고 싶은 공사, 궁금한 점)</p>
+<div class="ex" role="group" aria-label="예시 문장 넣기"><span>눌러서 넣기:</span><button type="button" data-ex="1층 상가를 카페로 바꾸고 싶어요. ">카페로 바꾸고 싶어요</button><button type="button" data-ex="마당에 작은 창고를 지어도 되는지 궁금해요. ">창고를 지어도 되나요</button><button type="button" data-ex="대장에 위반건축물로 나와 있어요. 어떻게 해야 하나요? ">위반건축물로 나와요</button><button type="button" data-ex="이 땅을 사서 집을 지으려고 해요. ">땅 사서 집 짓기</button></div>
+<textarea id="msg" aria-describedby="mHint mErr" placeholder="예: 부모님 댁 2층을 넓히고 싶은데 가능한지 알고 싶어요."></textarea>
+<p class="err" id="mErr" hidden></p></div>
+<div class="fld consent"><p class="cs"><i>5</i>남겨주신 연락처·주소·상담 내용은 <b>상담 회신에만</b> 쓰고, 상담이 끝나면 <b class="blank">보유기간 확정 필요</b>까지 보관한 뒤 지웁니다. 화면의 상담 현황에는 지역·번호·내용 일부만 <b>***로 가려</b> 표시됩니다. 동의하지 않으실 수 있지만, 그러면 이 화면에서 신청을 보낼 수 없습니다.</p>
+<label class="opt ag"><input type="checkbox" id="agree" aria-describedby="aErr"><span><b>위 내용에 동의합니다</b></span></label>
+<p class="err" id="aErr" hidden></p>
+<details><summary>전체 내용 보기</summary>
+<dl><dt>이용 목적</dt><dd>상담 접수와 회신, 상담 현황 표시(가려진 정보만: 예 전주시 덕진구 ***, 010-****-**78, 상담 첫머리 8글자)</dd><dt>수집 항목</dt><dd>전화번호 또는 이메일 중 하나, 상담할 건물·땅의 주소, 상담 내용</dd><dt>보관·처리</dt><dd>사무소의 구글 스프레드시트(Google)에 보관하고, 접수 알림을 사무소 메일로 받습니다.</dd><dt>보유 기간</dt><dd>상담 종료 후 <span class="blank">기간 확정 필요</span>, 이후 파기</dd><dt>거부 권리</dt><dd>동의하지 않을 수 있으며, 이 경우 온라인 신청은 할 수 없고 전화로 상담하실 수 있습니다.</dd></dl>
+</details></div>
+<input type="text" id="website" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">
+<p class="promise">건축사가 상담 내용을 확인 후<br><b>수일 내에 답변</b> 남겨 드리겠습니다.</p>
+<button class="btn big wide" type="submit" id="send">보내기</button>
+<p class="err" id="sErr" role="alert" hidden></p>
+<div class="scope" role="note" aria-labelledby="scopeT"><h3 id="scopeT">상담 범위 안내</h3><ul><li><b>막막하신 부분에 대한 방향과 확인할 내용</b>을 상담해 드립니다.</li><li>현장 조사, 법규 검토서 작성, 설계 및 인허가에 관한 부분은 상담에서 <b>제한적일 수 있습니다.</b> 필요하면 범위와 비용을 따로 안내해 드립니다.</li><li>상담 내용은 <b>법적 효력이 없으며, 사무소는 이에 대한 법적 책임을 지지 않습니다.</b> 실제 적용은 근거 법령과 관할 지자체의 판단에 따라 달라질 수 있습니다.</li></ul></div>
+</form>
+<div id="done" role="status" tabindex="-1" hidden>
+<h3>요청을 받았습니다</h3>
+<p class="big-t">건축사가 상담 내용을 확인 후 <b>수일 내에</b> 오른 사무소(<b>063-224-1383</b>)에서<br><b id="doneTo"></b>(으)로 연락드릴게요.</p>
+<dl class="sum"><dt>주소</dt><dd id="dAddr"></dd><dt>상담 내용</dt><dd id="dMsg"></dd></dl>
+<p class="mute" id="dNote" hidden></p>
+<button class="btn big ghost" type="button" id="edit">적은 내용 고치기</button>
+</div>
+</div>
+</div></section>
+<section class="band hero"><div class="in">
+<div>
+<h1>내 땅·내 건물로<br>뭘 할 수 있나요?</h1>
+<p class="lead">전화로 바로 물어보셔도 되고, 아래에서 상황을 고르면 무엇을 확인하고 준비하면 되는지 알려 드립니다.</p>
+<div class="call">
+<a class="btn big" id="callBtn" href="#ask"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 3h4l2 5-3 2a11 11 0 0 0 6 6l2-3 5 2v4a2 2 0 0 1-2 2A17 17 0 0 1 3 5a2 2 0 0 1 2-2z"/></svg>지금 전화 걸기</a>
+<button class="btn big ghost" id="cbBtn" type="button">내 번호 남기고 전화 받기</button>
+<p class="callinfo">사무소 전화 <b>063-224-1383</b> · 상담 시간 <b>10:00~17:00</b></p>
+</div>
+<p class="mute small">건축 인허가·기술 상담 · 건축사사무소 오른</p>
+<p class="news"><b>2026.12.17 시행</b> 특정건축물 정리 특별조치법(18개월 한시) · 주거용 위반건축물이라면 <button type="button" class="link" id="newsBtn">대상인지 확인하기</button></p>
+</div>
+<div class="cards" id="cards" role="group" aria-label="내 상황 고르기"></div>
+</div></section>
+
+<section class="band" id="guide" hidden><div class="in">
+<ol class="steps" id="steps"><li>상황 선택</li><li>하려는 일</li><li>준비사항</li></ol>
+<h2 id="gTitle"></h2>
+<p id="gAsk">하려는 일을 골라 주세요. 딱 맞는 게 없으면 가장 가까운 것 하나만 고르셔도 됩니다.</p>
+<div class="tasks" id="tasks" role="group" aria-label="하려는 일"></div>
+<div id="result" hidden>
+<div class="easy"><h3>쉽게 말하면</h3><ol id="rEasy"></ol>
+<div class="next"><button class="btn big" id="toAsk" type="button">이 내용으로 상담 신청하기</button></div></div>
+<div class="notice">고르신 내용으로 정리한 <b>상담 준비 안내</b>입니다. 실제 절차는 건축사가 자료를 본 뒤 안내하고, 허가 여부는 관할 관청이 판단합니다.</div>
+<details class="more"><summary>자세한 조건·준비 자료·법령 보기</summary>
+<div class="res">
+<section><h3><i>1</i>먼저 확인할 조건</h3><ul id="rCond"></ul></section>
+<section><h3><i>2</i>준비할 자료</h3><ul id="rDocs"></ul></section>
+<section class="law"><h3><i>3</i>검토할 절차와 근거</h3><ul id="rLaw"></ul><p class="asof">법령은 국가법령정보센터의 현행 조문으로 연결됩니다. 안내 문구 기준일 <span id="asof"></span>. 지자체 조례와 개별 대지 조건에 따라 달라질 수 있습니다.</p></section>
+</div>
+<div class="tools"><span class="mute">직접 확인하는 곳</span><a href="https://www.eum.go.kr">토지이음 (용도지역·토지이용계획)</a><a href="https://cloud.eais.go.kr">세움터 (건축물대장·인허가)</a><a href="https://www.gov.kr">정부24 (대장 발급)</a></div>
+</details>
+<div class="next"><button class="btn big ghost" id="reset" type="button">처음으로 돌아가 다른 상황 보기</button></div>
+</div>
+</div></section>
+
+<section class="band" id="flow"><div class="in">
+<h2>상담부터 사용승인까지</h2>
+<p class="mute">건물과 관할에 따라 순서와 기간이 달라집니다. 오른이 맡는 단계는 색으로 표시했습니다.</p>
+<ol class="flow">
+<li class="us"><b>문의</b>상황과 계획을 알려 주세요</li>
+<li class="us"><b>자료 확인</b>대장·토지이용계획 등 공적 자료</li>
+<li class="us"><b>현장·법규 검토</b>가능한 규모와 절차 확인</li>
+<li class="us"><b>설계</b>도면과 인허가 서류 작성</li>
+<li class="us"><b>허가·신고</b>세움터 접수와 보완 대응</li>
+<li><b>착공·공사</b>시공자 공사, 감리자 감리</li>
+<li class="us"><b>사용승인</b>완료 후 사용승인 신청</li>
+</ol>
+<p class="legend">신축의 일반적인 흐름입니다. 허가·신고 후 착공신고를 하고, 공사는 시공자가, 공사감리가 필요한 경우 감리자가 수행합니다. 용도변경 등은 절차가 다릅니다. <span class="law"><a href="https://www.law.go.kr/법령/건축법/제21조">건축법 제21조(착공신고 등)</a> · <a href="https://www.law.go.kr/법령/건축법/제25조">제25조(건축물의 공사감리)</a></span></p>
+
+<div class="faq">
+<div>
+<details><summary>건축허가와 건축신고는 무엇이 다른가요?</summary><p>규모가 작거나 영향이 적은 공사는 허가 대신 신고로 할 수 있습니다. 증축·개축·재축하는 부분의 바닥면적 합계가 85㎡ 이내이면 신고 대상이며, 3층 이상 건축물은 그 면적이 연면적의 10분의 1 이내여야 합니다. 대수선은 연면적 200㎡ 미만이면서 3층 미만인 건축물이거나 시행령에서 정한 수선이면 신고 대상입니다. 지역과 기존 건물 상태에 따라 달라지므로 개별 검토가 필요합니다.</p><p class="law"><a href="https://www.law.go.kr/법령/건축법/제11조">건축법 제11조(건축허가)</a> · <a href="https://www.law.go.kr/법령/건축법/제14조">제14조(건축신고)</a></p></details>
+<details><summary>가게 업종을 바꾸려면 용도변경을 해야 하나요?</summary><p>건축물 용도는 9개 시설군으로 묶여 있습니다. 위쪽 시설군으로 바꾸면 허가, 아래쪽으로 바꾸면 신고, 같은 시설군 안에서는 대장 기재내용 변경 신청이 원칙입니다(예외 있음).</p><ul class="groups" aria-label="시설군 순서, 위에서 아래로"><li>자동차 관련</li><li>산업 등</li><li>전기통신</li><li>문화 및 집회</li><li>영업</li><li>교육 및 복지</li><li>근린생활</li><li>주거업무</li><li>그 밖의 시설</li></ul><p class="law" style="margin-top:10px"><a href="https://www.law.go.kr/법령/건축법/제19조">건축법 제19조(용도변경)</a> · <a href="https://www.law.go.kr/법령/건축법시행령/제14조">시행령 제14조</a></p></details>
+<details><summary>건축물대장에 ‘위반건축물’이 표시돼 있어요.</summary><p>위반 내용을 원래대로 되돌리거나(원상복구), 지금 기준에 맞출 수 있으면 다시 허가·신고를 받는 방법을 먼저 검토합니다. 시정되지 않으면 이행강제금이 부과될 수 있습니다. 처분에 대한 불복이나 분쟁은 변호사 상담을 권합니다.</p><p>2026년 12월 17일부터 18개월간 「특정건축물 정리에 관한 특별조치법」이 시행됩니다. 2023년 12월 31일 당시 사실상 완공된 주거용 위반건축물 중 일정 규모 이하라면, 건축사가 작성한 설계도서와 현장조사서를 붙여 신고하고 심의를 거쳐 사용승인을 받을 수 있는지 확인해 볼 수 있습니다. 신고 기간 등 세부 사항은 시행령을 확인합니다.</p><p class="law"><a href="https://www.law.go.kr/법령/건축법/제79조">건축법 제79조(위반 건축물 등에 대한 조치 등)</a> · <a href="https://www.law.go.kr/법령/건축법/제80조">제80조(이행강제금)</a> · <a href="https://www.law.go.kr/법령/특정건축물정리에관한특별조치법">특정건축물 정리에 관한 특별조치법</a></p></details>
+</div>
+<div>
+<details><summary>상담은 무료인가요?</summary><p>첫 회신에서 확인할 조건과 필요한 자료를 안내하는 것까지는 무료입니다. 현장 조사, 법규 검토서 작성, 설계와 인허가는 범위를 정해 견적을 드립니다. <span class="blank">무료 범위·유료 기준은 공개 전 확정</span></p></details>
+<details><summary>허가까지 얼마나 걸리나요?</summary><p>건물 규모, 관할 관청, 협의 부서 수에 따라 크게 달라서 자료를 보기 전에는 기간을 말씀드리지 않습니다. 자료 검토 후 예상 일정을 함께 안내합니다.</p></details>
+<details><summary>상담 신청할 때 서류를 같이 보내야 하나요?</summary><p>처음에는 보내지 않으셔도 됩니다. 필요한 경우 회신할 때 요청드리며, 보내실 때는 주민등록번호와 다른 사람의 연락처를 가려 주세요.</p></details>
+</div>
+</div>
+</div></section>
+
+
+
+<section class="band about" id="about"><div class="in">
+<div>
+<h2>건축사사무소 오른</h2>
+<p>상담은 공적 자료에서 시작합니다. 대장과 토지이용계획을 먼저 확인하고, 안내마다 근거 법령을 함께 드립니다.</p>
+<p>건축사 김아름 ·전주시 덕진구 기린대로 532-4, 1층</p>
+<p class="mute">근거 법령: <a href="https://www.law.go.kr/법령/건축사법/제19조">건축사법 제19조(업무 내용)</a></p>
+</div>
+<ol>
+<li><b>근거와 함께 답합니다.</b> 모든 안내에 현행 법령 조문을 붙입니다.</li>
+<li><b>할 수 있는 것과 판단이 필요한 것을 나눕니다.</b> 관청 판단이 필요한 부분은 그렇게 말씀드립니다.</li>
+<li><b>필요한 자료만 받습니다.</b> 처음엔 연락처, 주소, 상담 내용만 받습니다.</li>
+</ol>
+</div></section>
+</main>
+
+<footer class="band"><div class="in">
+<img src="img/logo-head-w.png" alt="건축사사무소 오른">
+<dl class="co">
+<dt>상호</dt><dd>건축사사무소 오른</dd>
+<dt>건축사</dt><dd>김아름</dd>
+<dt>사업자등록번호</dt><dd>610-46-00732</dd>
+<dt>주소</dt><dd>전북특별자치도 전주시 덕진구 기린대로 532-4, 1층 (덕진동1가)</dd>
+<dt>이메일</dt><dd><a href="mailto:ohreun22@naver.com">ohreun22@naver.com</a></dd>
+<dt>전화</dt><dd><a href="tel:0632241383">063-224-1383</a></dd>
+<dt>상담 시간</dt><dd>10:00~17:00</dd>
+</dl>
+<p>이 사이트의 상황별 안내는 일반적인 정보이며, 개별 건축물에 대한 판단은 자료 검토 후 건축사가, 허가 여부는 관할 행정청이 정합니다.</p>
+<details><summary>개인정보 처리방침 요약</summary><p>상담 접수와 회신 목적으로 전화번호 또는 이메일 중 하나, 상담할 건물·땅의 주소, 상담 내용을 받습니다. 보유 기간이 지나면 지체 없이 파기합니다. 접수 내용은 Google LLC의 스프레드시트·메일 서비스(구글 계정)를 이용해 보관·전달되며, 이 과정에서 국외(미국 등) 서버에 저장될 수 있습니다. 사이트는 GitHub Pages(GitHub, Inc.)로 제공됩니다. 열람·정정·삭제를 원하시면 063-224-1383 또는 ohreun22@naver.com으로 요청해 주세요. 근거: <a href="https://www.law.go.kr/법령/개인정보보호법/제15조">개인정보 보호법 제15조</a></p></details>
+</div></footer>
+
+<script>
+{
+const law=(n,j,t)=>({n,j,t});
+const D=[
+{id:'new',t:'새로 짓고 싶어요',s:'신축',ic:'<path d="M6 34V18l14-10 14 10v16z"/><path d="M16 34v-9h8v9"/><path d="M2 38h36"/>',
+ tasks:['주택(단독·다가구)','상가·근린생활시설','공장·창고','아직 정하지 않았어요'],
+ cond:[['땅의 용도지역에서 지으려는 용도가 허용되는지','토지이용계획확인서에서 용도지역·지구를 확인합니다.'],['대지가 건축법상 도로에 원칙적으로 2m 이상 접하는지','건물 규모에 따라 더 넓은 도로와 더 긴 접한 길이가 필요할 수 있고, 법정 예외도 있습니다.'],['적용되는 건폐율·용적률 상한','실제 설계 가능 규모는 높이·일조 제한과 지구단위계획 등을 함께 검토합니다.'],['농지·산지라면 전용 절차가 필요한지','허가·신고·협의 중 무엇이 적용되는지 확인합니다.'],['필요한 주차 대수','용도와 면적에 따라 달라집니다.']],
+ docs:['토지이용계획확인서','토지대장, 지적도','토지 등기사항증명서','원하는 용도·층수·대략 면적','예산과 원하는 시기'],
+ law:[law('건축법','제11조','건축허가'),law('건축법','제14조','건축신고'),law('건축법','제44조','대지와 도로의 관계'),law('건축법 시행령','제28조','대지와 도로의 관계'),law('국토의 계획 및 이용에 관한 법률','제76조','용도지역 및 용도지구에서의 건축물의 건축 제한 등'),law('국토의 계획 및 이용에 관한 법률','제77조','용도지역의 건폐율'),law('국토의 계획 및 이용에 관한 법률','제78조','용도지역에서의 용적률'),law('농지법','제34조','농지의 전용허가·협의'),law('산지관리법','제14조','산지전용허가'),law('주차장법','제19조','부설주차장의 설치·지정'),law('건축법','제22조','건축물의 사용승인')]},
+{id:'ext',t:'건물을 넓히고 싶어요',s:'증축',ic:'<path d="M4 34V16h16v18"/><path d="M20 34V22h14v12" stroke-dasharray="3 3"/><path d="M2 38h36"/><path d="M27 10v8M23 14h8"/>',
+ tasks:['옆으로 넓히기','층 올리기','창고·베란다 등 일부 추가'],
+ cond:[['건축물대장과 실제 상태가 일치하는지, 위반 사항이 있는지','위반건축물 표시가 있으면 먼저 정리해야 합니다.'],['남은 건폐율·용적률','지금 면적과 법정 한도를 비교합니다.'],['늘리는 면적이 신고로 가능한 범위인지','증축 부분 바닥면적 합계 85㎡ 이내면 신고 대상이며, 3층 이상 건축물은 그 면적이 연면적의 10분의 1 이내여야 합니다.'],['증축 방식에 따른 구조 안전 확인','층을 올리면 구조 검토가 필요합니다.'],['주차를 추가로 확보해야 하는지','']],
+ docs:['건축물대장(표제부, 집합건물이면 전유부)','기존 도면(있으면)','토지이용계획확인서','건물 외부·내부 사진'],
+ law:[law('건축법','제14조','건축신고'),law('건축법','제11조','건축허가'),law('건축법','제48조','구조내력 등'),law('건축법','제79조','위반 건축물 등에 대한 조치 등'),law('국토의 계획 및 이용에 관한 법률','제77조','용도지역의 건폐율'),law('국토의 계획 및 이용에 관한 법률','제78조','용도지역에서의 용적률'),law('주차장법','제19조','부설주차장의 설치·지정')]},
+{id:'use',t:'가게나 건물의 쓰임을 바꾸고 싶어요',s:'용도변경',ic:'<rect x="5" y="12" width="30" height="22" rx="1"/><path d="M5 18h30"/><path d="M15 26h10M21 23l3 3-3 3"/><path d="M2 38h36"/>',
+ tasks:['상가 업종 바꾸기(카페·음식점·학원 등)','주택 ↔ 상가','창고·공장을 다른 용도로'],
+ cond:[['바꾸려는 용도가 위·아래 어느 시설군인지','사용승인을 받은 건물은 상위 시설군으로 바꾸면 허가, 하위로 바꾸면 신고 대상입니다. 같은 시설군은 대장 기재내용 변경 신청이 원칙이고 예외가 있습니다. 바꾸려는 용도의 건축기준도 맞아야 합니다.'],['같은 용도로 쓰는 바닥면적 합계','면적 기준이 있는 용도(근린생활시설 등)는 합산 면적에 따라 다른 용도가 될 수 있고, 같은 대지의 여러 동은 기준에 따라 합산합니다.'],['영업 관련 법에서 요구하는 용도','예: 음식점은 식품위생법상 영업신고 요건'],['주차·장애인 편의시설·소방시설 추가 여부','용도가 바뀌면 기준도 바뀝니다.']],
+ docs:['건축물대장','층별 평면도(있으면)','임차인이면 임대차계약서와 소유자 동의','하려는 업종과 사용 면적'],
+ law:[law('건축법','제19조','용도변경'),law('건축법 시행령','제14조','용도변경'),law('주차장법','제19조','부설주차장의 설치·지정'),law('장애인·노인·임산부 등의 편의증진 보장에 관한 법률','제7조','대상시설'),law('소방시설 설치 및 관리에 관한 법률','제12조','특정소방대상물에 설치하는 소방시설의 관리 등')]},
+{id:'fix',t:'벽·계단 등을 고치고 싶어요',s:'대수선·리모델링',ic:'<path d="M8 34V10h24v24"/><path d="M8 22h10v12"/><path d="M26 6l6 6-12 12-6 1 1-6z"/><path d="M2 38h36"/>',
+ tasks:['기둥·보·내력벽 손대기','계단·방화벽 바꾸기','외벽 마감 교체','내부 인테리어만'],
+ cond:[['공사가 법에서 말하는 대수선에 해당하는지','내력벽은 증설·해체하거나 벽면적 30㎡ 이상 수선·변경, 기둥·보·지붕틀은 증설·해체하거나 각각 3개 이상 수선·변경하는 경우입니다. 주계단·피난계단·방화구획 변경에도 기준이 있습니다.'],['증축·개축·재축에 해당하는지도 함께',''],['구조 안전에 영향이 있는지',''],['외벽 마감재가 화재 기준에 맞는지','건물 높이·용도에 따라 기준이 다릅니다.'],['방화구획·피난 경로가 바뀌는지','내부 공사만이어도 확인합니다.']],
+ docs:['건축물대장','기존 도면(있으면)','공사할 부위 사진','공사 범위 메모'],
+ law:[law('건축법 시행령','제3조의2','대수선의 범위'),law('건축법','제11조','건축허가'),law('건축법','제14조','건축신고'),law('건축법','제52조','건축물의 마감재료 등'),law('건축법','제49조','건축물의 피난시설 및 용도제한 등')]},
+{id:'vio',t:'위반건축물 표시가 있어요',s:'위반 정리',ic:'<path d="M6 34V16h20v18"/><path d="M26 34V24h8v10" stroke-dasharray="3 3"/><path d="M14 6l8 0"/><circle cx="31" cy="12" r="6"/><path d="M31 9v3.5M31 15v.1"/><path d="M2 38h36"/>',
+ tasks:['대장에 위반건축물로 표시됨','시정명령·이행강제금 통지를 받음','사려는 건물에 불법 증축이 의심됨'],
+ cond:[['무엇이 위반으로 적혔는지','무단 증축, 무단 용도변경, 가설물 등'],['원상복구가 가능한지','위반 부분을 철거하거나 원래 용도로 되돌리는 방법'],['지금 기준으로 다시 허가·신고를 받을 수 있는지','건폐율·용적률·주차 등이 맞아야 합니다.'],['이행강제금 부과 내역과 금액 기준',''],['특정건축물 정리 특별조치법 대상인지','2026년 12월 17일부터 18개월간 시행됩니다. 2023년 12월 31일 당시 사실상 완공된 주거용 위반건축물 중 법이 정한 규모(다세대 세대당 전용 85㎡ 이하, 단독 연면적 165㎡ 이하, 다가구 660㎡ 이하 등)인지 확인합니다. 신고 후 기준 적합 여부와 건축위원회 심의를 거쳐 사용승인이 결정됩니다.']],
+ docs:['건축물대장(위반 내용 기재란)','시정명령·이행강제금 통지서','현재 모습 사진','도면(있으면)'],
+ law:[law('건축법','제79조','위반 건축물 등에 대한 조치 등'),law('건축법','제80조','이행강제금'),law('건축법','제11조','건축허가'),law('건축법','제14조','건축신고'),law('특정건축물 정리에 관한 특별조치법','제3조','적용범위'),law('특정건축물 정리에 관한 특별조치법','제4조','신고'),law('특정건축물 정리에 관한 특별조치법','제6조','사용승인 등')],
+ extra:'처분에 불복하거나 매매·임대 분쟁이 있으면 변호사 상담을 권합니다.'},
+{id:'buy',t:'계약 전에 확인하고 싶어요',s:'매입·임차 전 검토',ic:'<rect x="9" y="5" width="22" height="30" rx="2"/><path d="M14 13h12M14 19h12M14 25h7"/><path d="M2 38h36"/>',
+ tasks:['땅을 사려고 해요','건물을 사려고 해요','임차해서 영업하려고 해요'],
+ cond:[['하려는 일이 그 땅·건물에서 가능한지','용도지역과 현재 용도를 함께 봅니다.'],['도로에 접한 땅인지','맹지는 건축이 어려울 수 있습니다.'],['대장상 위반 표시가 없는지','위반 상태가 남아 있으면 새 소유자도 시정명령을 받을 수 있습니다. 기존 이행강제금 부과 내역도 확인합니다.'],['실제 모습과 대장이 같은지','면적·층수·용도'],['건폐율·용적률 여유','증축·신축 계획이 있다면']],
+ docs:['매물 주소(지번)','토지이용계획확인서','토지·건축물대장','등기사항증명서','계약 후 하려는 일'],
+ law:[law('국토의 계획 및 이용에 관한 법률','제76조','용도지역 및 용도지구에서의 건축물의 건축 제한 등'),law('건축법','제44조','대지와 도로의 관계'),law('건축법','제79조','위반 건축물 등에 대한 조치 등'),law('건축법','제80조','이행강제금'),law('건축법','제19조','용도변경')],
+ extra:'권리관계(근저당·소유권 등)와 계약 조건은 공인중개사·법무사·변호사의 영역입니다.'}
+];
+const TEL='063-224-1383';/* 사무소 전화번호를 넣으면 '지금 전화 걸기'가 바로 전화를 겁니다. 예: '063-000-0000' */
+const E={
+new:['지으려는 건물이 그 땅에서 허용되는지부터 봅니다.','땅이 도로에 닿아 있는지, 얼마나 크게 지을 수 있는지 확인합니다.','토지 서류 몇 가지만 있으면 상담을 시작할 수 있습니다.'],
+ext:['지금 건물에 위반 사항이 없는지 먼저 봅니다.','더 늘릴 수 있는 면적이 남아 있는지 확인합니다.','작은 증축은 허가 대신 신고로 될 수도 있습니다.'],
+use:['새 용도가 지금보다 위 단계인지 아래 단계인지에 따라 절차가 다릅니다.','하려는 가게(업종)에 필요한 조건도 함께 봅니다.','주차·소방 기준이 달라지는지 확인합니다.'],
+fix:['기둥·보·벽 같은 건물 뼈대를 건드리는지가 가장 중요합니다.','뼈대를 건드리면 허가나 신고가 필요할 수 있습니다.','내부 인테리어만 해도 불·피난 기준은 확인합니다.'],
+vio:['무엇이 위반으로 적혔는지부터 확인합니다.','되돌리거나, 지금 기준에 맞춰 다시 허가받는 방법을 검토합니다.','2023년 말 이전에 다 지은 주택이면 새 특별법 대상일 수 있습니다.'],
+buy:['계약 전에, 하려는 일이 그 땅·건물에서 가능한지 봅니다.','건축물대장에 위반 표시가 없는지 꼭 확인합니다.','도로에 닿지 않은 땅은 집을 짓기 어려울 수 있습니다.']
+};
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const url=(n,j)=>'https://www.law.go.kr/법령/'+n.replace(/ /g,'')+'/'+j;
+const d=new Date(),today=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+$('asof').textContent=today;
+let cur=null,task=null;
+$('cards').innerHTML=D.map(x=>`<button class="card" type="button" data-id="${x.id}" aria-pressed="false"><svg viewBox="0 0 40 40" aria-hidden="true">${x.ic}</svg><b>${x.t}</b><span>${x.s}</span></button>`).join('')+`<button class="card unsure" type="button" data-id="unsure"><b>잘 모르겠어요</b><span>바로 문의하기 →</span></button>`;
+function steps(n){[...$('steps').children].forEach((li,i)=>li.classList.toggle('on',i===n))}
+function pick(id){
+ if(id==='unsure'){toForm('contact');return}
+ cur=D.find(x=>x.id===id);task=null;
+ document.querySelectorAll('.card').forEach(b=>b.setAttribute('aria-pressed',b.dataset.id===id));
+ $('guide').hidden=false;$('result').hidden=true;$('gAsk').hidden=false;
+ $('gTitle').textContent=cur.t;
+ $('tasks').innerHTML=cur.tasks.map((t,i)=>`<button type="button" data-i="${i}" aria-pressed="false">${t}</button>`).join('');
+ steps(1);$('guide').scrollIntoView();
+}
+function show(i){
+ task=cur.tasks[i];
+ [...$('tasks').children].forEach(b=>b.setAttribute('aria-pressed',b.dataset.i==i));
+ $('rEasy').innerHTML=E[cur.id].map(x=>`<li>${x}</li>`).join('');
+ $('rCond').innerHTML=cur.cond.map(([a,b])=>`<li>${a}${b?`<small>${b}</small>`:''}</li>`).join('')+(cur.extra?`<li>${cur.extra}</li>`:'');
+ $('rDocs').innerHTML=cur.docs.map(x=>`<li>${x}</li>`).join('');
+ $('rLaw').innerHTML=cur.law.map(l=>`<li><a href="${url(l.n,l.j)}">${l.n} ${l.j}</a><small>${l.t}</small></li>`).join('');
+ $('result').hidden=false;$('gAsk').hidden=true;steps(2);
+}
+$('newsBtn').addEventListener('click',()=>{pick('vio');show(0)});
+$('cards').addEventListener('click',e=>{const b=e.target.closest('.card');if(b)pick(b.dataset.id)});
+$('tasks').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.i)});
+$('reset').addEventListener('click',()=>{$('guide').hidden=true;document.querySelectorAll('.card').forEach(b=>b.setAttribute('aria-pressed',false));$('top').scrollIntoView()});
+let sit='';
+const setChip=()=>{$('chip').hidden=!sit;$('chipTxt').textContent=sit};
+const toForm=(focusId)=>{$('ask').scrollIntoView();setTimeout(()=>$(focusId).focus({preventScroll:true}),300)};
+$('toAsk').addEventListener('click',()=>{sit=`${cur.t} · ${task}`;window.ohCat=cur.s;setChip();toForm('contact')});
+$('chipX').addEventListener('click',()=>{sit='';window.ohCat='';setChip();$('msg').focus()});
+$('cbBtn').addEventListener('click',()=>{$('howTel').checked=true;setHow();toForm('contact')});
+$('callBtn').addEventListener('click',e=>{if(!TEL){e.preventDefault();$('cbBtn').click()}});
+if(TEL){$('callBtn').href='tel:'+TEL.replace(/[^0-9]/g,'')}
+const setHow=()=>{
+ const tel=$('howTel').checked,c=$('contact');
+ c.type=tel?'tel':'email';c.inputMode=tel?'tel':'email';c.autocomplete=tel?'tel':'email';
+ $('cLabel').innerHTML=`<i>2</i>${tel?'연락받을 전화번호':'연락받을 이메일 주소'}`;
+ $('cHint').textContent=tel?'숫자만 입력해도 됩니다.':'예: hong@naver.com';
+ $('send').textContent='보내기';
+ $('cErr').hidden=true;
+};
+$('howTel').addEventListener('change',setHow);$('howMail').addEventListener('change',setHow);
+const fail=(id,t)=>{$(id).textContent=t;$(id).hidden=!t};
+$('f').addEventListener('submit',async e=>{
+ e.preventDefault();
+ if($('send').disabled)return;
+ const tel=$('howTel').checked,v=$('contact').value.trim(),digits=v.replace(/[^0-9]/g,'');
+ let first=null;
+ const ce=!v?(tel?'전화번호를 적어 주세요.':'이메일 주소를 적어 주세요.'):tel&&!/^0\d{8,10}$/.test(digits)?'전화번호를 다시 확인해 주세요.\n예: 010-1234-5678':!tel&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)?'이메일 주소를 다시 확인해 주세요.\n예: hong@naver.com':'';
+ const ad=$('addr').value.trim()?'':'건물이나 땅이 있는 곳의 주소를 적어 주세요.';
+ const me=$('msg').value.trim().length<4?'어떤 상담이 필요하신지 한두 줄 적어 주세요.\n위의 예시 버튼을 눌러도 됩니다.':'';
+ const ae=$('agree').checked?'':'동의에 체크해 주셔야 보낼 수 있어요.';
+ fail('cErr',ce);fail('adErr',ad);fail('mErr',me);fail('aErr',ae);
+ first=ce?'contact':ad?'addr':me?'msg':ae?'agree':null;
+ if(first){$(first).focus();return}
+ const show=tel?digits.replace(/^(\d{2,3})(\d{3,4})(\d{4})$/,'$1-$2-$3'):v;
+ $('doneTo').textContent=show;
+ $('dAddr').textContent=$('addr').value.trim();
+ $('dMsg').textContent=(sit?`[${sit}] `:'')+$('msg').value.trim();
+ const rec={at:new Date().toISOString(),how:tel?'전화':'이메일',contact:show,addr:$('addr').value.trim(),msg:$('msg').value.trim(),sit,cat:window.ohCat||'',done:false};
+ const btn=$('send'),label=btn.textContent;btn.disabled=true;btn.textContent='보내는 중…';fail('sErr','');
+ let r='nodb';try{if(window.ohSave)r=await window.ohSave(rec)}catch(err){r='fail'}
+ btn.disabled=false;btn.textContent=label;
+ if(r==='fail'){fail('sErr','요청이 아직 접수되지 않았어요.\n입력하신 내용은 그대로 있으니 다시 보내 주세요.');return}
+ const saved=r==='saved';
+ $('dNote').textContent=saved?'':'이 화면에서는 저장되지 않았습니다. 실제 접수는 사이트 주소에서 열었을 때만 됩니다.';
+ $('dNote').hidden=saved;
+ $('edit').textContent=saved?'다른 상담 남기기':'적은 내용 고치기';
+ if(saved){window.ohReloadFeed&&window.ohReloadFeed();$('f').reset();sit='';window.ohCat='';setChip();setHow()}
+ $('f').hidden=true;$('done').hidden=false;$('done').focus();$('done').scrollIntoView({block:'center'});
+});
+document.querySelector('.ex').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const m=$('msg');m.value=(m.value&&!m.value.endsWith(' ')?m.value+' ':m.value)+b.dataset.ex;m.dispatchEvent(new Event('input',{bubbles:true}));m.focus();m.setSelectionRange(m.value.length,m.value.length)});
+$('edit').addEventListener('click',()=>{$('done').hidden=true;$('f').hidden=false;$('contact').focus()});
+$('menuBtn').addEventListener('click',()=>{const o=$('menuBtn').getAttribute('aria-expanded')!=='true';$('menuBtn').setAttribute('aria-expanded',o);document.body.classList.toggle('navopen',o)});
+$('nav').addEventListener('click',e=>{if(e.target.closest('a')){$('menuBtn').setAttribute('aria-expanded',false);document.body.classList.remove('navopen')}});
+}
+</script>
+<script>
+{
+/* ▼ 구글 Apps Script 웹 앱 주소를 여기에 붙여 넣으세요 (설치안내.md 3단계) */
+const API_URL='https://script.google.com/macros/s/AKfycbxB6Liphcbtct2gcoIBubIZnGjt_ABdHgEtFp3X7ZjNKtI2Ec3tOrJo29luksg1eRm_Vw/exec';
+/* ▲ */
+const el=(t,c,txt)=>{const e=document.createElement(t);if(c)e.className=c;if(txt!=null)e.textContent=txt;return e};
+const tmo=(ms)=>{const c=new AbortController();setTimeout(()=>c.abort(),ms);return c.signal};
+window.ohSave=async rec=>{
+ if(!API_URL)return 'nodb';
+ const body=JSON.stringify({...rec,website:document.getElementById('website').value});
+ const r=await fetch(API_URL,{method:'POST',body,signal:tmo(20000)});
+ const j=await r.json().catch(()=>({}));
+ if(!j.ok)throw new Error(j.error||'fail');
+ return 'saved';
+};
+/* 실시간 상담 현황: 시트에서 가린 값만 받아 한 줄씩 위로 올림 */
+(async()=>{
+ const box=document.getElementById('live'),ul=document.getElementById('liveList'),lv=document.getElementById('lv');
+ const still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const ago=iso=>{const t=new Date(iso);if(isNaN(t))return '';return `${t.getFullYear()}.${String(t.getMonth()+1).padStart(2,'0')}.${String(t.getDate()).padStart(2,'0')}`};
+ /* 실제 접수가 5건이 될 때까지 채우는 예시 사례. 실제 기록이 아니므로 화면에 '예시'로 표시합니다. */
+ const SAMPLES=[
+  {cat:'용도변경',area:'전주시 덕진구',snip:'1층 상가를 카페로 바꾸려면'},
+  {cat:'증축',area:'완주군 봉동읍',snip:'단독주택에 방 하나 늘리기'},
+  {cat:'위반건축물',area:'전주시 완산구',snip:'건축물대장에 위반 표시가'},
+  {cat:'신축',area:'김제시',snip:'땅을 사서 집을 지을 수 있는지'},
+  {cat:'대수선',area:'익산시',snip:'오래된 주택 지붕과 벽 수리'}
+ ];
+ let real=[],timer=null,paused=false;
+ const draw=()=>{
+  const fill=SAMPLES.slice(0,Math.max(0,5-real.length));
+  ul.style.transition='none';ul.style.transform='none';
+  const items=[...real.map(r=>{
+   const li=el('li'),a=el('div','l1'),b=el('div','l2');
+   a.append(el('b',null,`${String(r.cat).replace(/\s*상담$/,'')||'건축'} 상담 신청`),el('span',null,ago(r.at)));
+   b.textContent=`${r.area} · ${r.contact} · "${r.snip}"`;
+   li.append(a,b);return li;
+  }),...fill.map(r=>{
+   const li=el('li','smp'),a=el('div','l1'),b=el('div','l2');
+   a.append(el('b',null,`${r.cat} 상담`),el('span','extag','예시'));
+   b.textContent=`${r.area} *** · "${r.snip}***"`;
+   li.append(a,b);return li;
+  })];
+  ul.replaceChildren(...items);
+  box.hidden=!items.length;lv.style.height=items.length>3?'':'auto';
+  clearInterval(timer);
+  if(!still&&items.length>3)timer=setInterval(step,3000);
+ };
+ const step=()=>{
+  if(paused||document.hidden)return;
+  const h=ul.firstElementChild?.offsetHeight||50;
+  ul.style.transition='transform .6s ease';ul.style.transform=`translateY(-${h}px)`;
+  ul.addEventListener('transitionend',()=>{ul.style.transition='none';ul.style.transform='none';ul.append(ul.firstElementChild)},{once:true});
+ };
+ lv.addEventListener('pointerenter',()=>paused=true);lv.addEventListener('pointerleave',()=>paused=false);
+ draw();
+ if(!API_URL)return;
+ const load=async()=>{
+  try{
+   const r=await fetch(API_URL,{signal:tmo(15000)});const j=await r.json();
+   if(j&&j.ok&&Array.isArray(j.items)){
+    real=j.items.filter(x=>x&&typeof x==='object').slice(0,10).map(x=>({at:String(x.at||''),cat:String(x.cat||'건축 상담'),area:String(x.area||''),contact:String(x.contact||''),snip:String(x.snip||'')}));
+    draw();
+   }
+  }catch(e){}
+ };
+ load();setInterval(()=>{if(!document.hidden)load()},60000);
+ window.ohReloadFeed=load;
+})();
+}
+</script>
+</body>
+</html>
