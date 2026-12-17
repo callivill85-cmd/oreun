@@ -214,6 +214,13 @@ form[hidden],.chip[hidden]{display:none}
 .fin .tag{background:var(--soft);color:var(--mute)}
 .ib dl{display:grid;grid-template-columns:6em minmax(0,1fr);gap:4px 12px;margin:0 0 12px;font-size:17px}
 .ib dt{color:var(--mute)}.ib dd{margin:0;white-space:pre-line;overflow-wrap:anywhere}
+.adm{margin:16px 0 0;text-align:right}.adm button{background:none;border:0;color:#777;font:inherit;font-size:13px;cursor:pointer;text-decoration:underline}
+#admDlg{border:1px solid var(--line);border-radius:14px;padding:24px;max-width:360px;width:calc(100% - 32px)}
+#admDlg::backdrop{background:rgba(0,0,0,.4)}
+#admDlg h3{margin:0 0 12px}#admDlg label{display:block;margin:8px 0 6px}
+#admKey{width:100%;font-size:18px;padding:12px;border:1px solid var(--line);border-radius:10px;box-sizing:border-box}
+.admRem{display:flex!important;gap:8px;align-items:center;font-size:15px}
+.admBtns{display:flex;gap:8px;justify-content:flex-end;margin-top:16px}
 .co dt{color:#a8a8a8}.co dd{margin:0;color:#f0f0f0}
 .co a{color:#9fe0da}
 .err{white-space:pre-line}
@@ -254,9 +261,16 @@ form{gap:26px}
 <a href="#top" aria-label="오른 건축상담 처음으로"><img class="ll" src="img/logo-head.png" alt="건축사사무소 오른"><img class="lw" src="img/logo-head-w.png" alt="건축사사무소 오른"></a>
 <button type="button" class="menu" id="menuBtn" aria-expanded="false" aria-controls="nav">메뉴</button>
 <nav aria-label="주 메뉴" id="nav"><a href="#top">상황별 안내</a><a href="#flow">절차·자주 묻는 질문</a><a href="#about">사무소 소개</a><a class="cta" href="#ask">무료상담하기</a></nav>
+<a class="inb" id="inbTab" href="#inbox" hidden aria-expanded="false">접수된 상담: <b id="inbN">0</b></a>
 </div></header>
 
 <main id="top">
+<section class="band" id="inbox" hidden><div class="in">
+<div class="ibtop"><h2>접수된 상담</h2><span><button class="btn ghost" type="button" id="ibOut">관리자 나가기</button> <button class="btn ghost" type="button" id="ibClose">닫기</button></span></div>
+<p class="mute">관리자 비밀번호를 넣은 기기에서만 보입니다. 원본은 구글 시트에 있습니다.</p>
+<p class="st" id="ibSt">불러오는 중…</p>
+<div id="ibList"></div>
+</div></section>
 <section class="band" id="ask"><div class="in">
 <div class="live" id="live" hidden aria-label="실시간 상담 현황"><div class="lh"><span class="dot" aria-hidden="true"></span><b>실시간 상담 현황</b></div><div class="lv" id="lv"><ul id="liveList"></ul></div></div>
 <h2>무료상담하기</h2>
@@ -398,7 +412,16 @@ form{gap:26px}
 </dl>
 <p>이 사이트의 상황별 안내는 일반적인 정보이며, 개별 건축물에 대한 판단은 자료 검토 후 건축사가, 허가 여부는 관할 행정청이 정합니다.</p>
 <details><summary>개인정보 처리방침 요약</summary><p>상담 접수와 회신 목적으로 전화번호 또는 이메일 중 하나, 상담할 건물·땅의 주소, 상담 내용을 받습니다. 보유 기간이 지나면 지체 없이 파기합니다. 접수 내용은 Google LLC의 스프레드시트·메일 서비스(구글 계정)를 이용해 보관·전달되며, 이 과정에서 국외(미국 등) 서버에 저장될 수 있습니다. 사이트는 GitHub Pages(GitHub, Inc.)로 제공됩니다. 열람·정정·삭제를 원하시면 063-224-1383 또는 ohreun22@naver.com으로 요청해 주세요. 근거: <a href="https://www.law.go.kr/법령/개인정보보호법/제15조">개인정보 보호법 제15조</a></p></details>
+<p class="adm"><button type="button" id="admLink">관리자</button></p>
 </div></footer>
+<dialog id="admDlg" aria-labelledby="admT"><form id="admF" method="dialog">
+<h3 id="admT">관리자 확인</h3>
+<label for="admKey">관리자 비밀번호</label>
+<input id="admKey" type="password" autocomplete="current-password" required>
+<label class="admRem"><input type="checkbox" id="admRem" checked> 이 기기에서 기억하기</label>
+<p class="err" id="admErr" hidden></p>
+<div class="admBtns"><button class="btn ghost" type="button" id="admCancel">취소</button><button class="btn" type="submit" id="admGo">확인</button></div>
+</form></dialog>
 
 <script>
 {
@@ -596,6 +619,68 @@ window.ohSave=async rec=>{
  };
  load();setInterval(()=>{if(!document.hidden)load()},60000);
  window.ohReloadFeed=load;
+})();
+/* 관리자: 비밀번호로 접수 목록 보기 (확인은 구글 쪽에서 합니다) */
+(()=>{
+ const $=i=>document.getElementById(i);
+ const tab=$('inbTab'),tabN=$('inbN'),box=$('inbox'),st=$('ibSt'),list=$('ibList'),dlg=$('admDlg');
+ const KEY='ohAdminKey';
+ const S=n=>{try{return window[n]}catch(e){return null}};
+ const sGet=()=>{try{return (S('localStorage')&&S('localStorage').getItem(KEY))||(S('sessionStorage')&&S('sessionStorage').getItem(KEY))||''}catch(e){return ''}};
+ const sSet=(rem)=>{try{const s=S(rem?'localStorage':'sessionStorage');s&&s.setItem(KEY,key)}catch(e){}};
+ const sDel=()=>{try{S('localStorage')&&S('localStorage').removeItem(KEY)}catch(e){}try{S('sessionStorage')&&S('sessionStorage').removeItem(KEY)}catch(e){}};
+ let key=sGet(),timer=null;
+ const fmt=iso=>{const d=new Date(iso);if(isNaN(d))return '';return `${d.getMonth()+1}월 ${d.getDate()}일 ${String(d.getHours()).padStart(2,'0')}:${String(d.getMinutes()).padStart(2,'0')}`};
+ const call=async body=>{const r=await fetch(API_URL,{method:'POST',body:JSON.stringify({...body,key}),signal:tmo(20000)});return r.json()};
+ const forget=()=>{key='';sDel();tab.hidden=true;box.hidden=true;clearInterval(timer)};
+ const render=items=>{
+  const n=items.filter(x=>!x.done).length;
+  tabN.textContent=n;tab.classList.toggle('new',n>0);tab.setAttribute('aria-label',`접수된 상담, 답변 전 ${n}건`);
+  st.textContent=items.length?`모두 ${items.length}건 · 답변 전 ${n}건`:'아직 접수된 상담이 없습니다.';
+  list.replaceChildren(...items.map(it=>{
+   const c=el('article','ib'+(it.done?' fin':''));
+   const h=el('div','ibh');h.append(el('b',null,fmt(it.at)),el('span','tag',it.done?'답변 완료':'답변 전'));
+   const dl=el('dl');
+   [['연락',`${it.how} ${it.contact}`],['주소',it.addr],['고른 상황',it.sit],['상담 내용',it.msg]].forEach(([k,v])=>{if(v&&String(v).trim())dl.append(el('dt',null,k),el('dd',null,String(v)))});
+   const b=el('button','btn ghost',it.done?'답변 전으로 되돌리기':'답변 완료로 표시');b.type='button';
+   b.addEventListener('click',async()=>{b.disabled=true;try{const j=await call({action:'admin_done',row:it.row,done:!it.done});if(!j.ok)throw 0;await load()}catch(e){st.textContent='표시를 바꾸지 못했습니다. 다시 눌러 주세요.'}b.disabled=false});
+   c.append(h,dl,b);return c;
+  }));
+ };
+ const load=async()=>{
+  if(!key||!API_URL)return false;
+  try{
+   const j=await call({action:'admin_list'});
+   if(j.ok){tab.hidden=false;render(j.items||[]);return true}
+   if(j.error==='denied'){forget();return 'denied'}
+   if(j.error==='locked')return 'locked';
+  }catch(e){}
+  if(!box.hidden)st.textContent='목록을 불러오지 못했습니다. 잠시 뒤 다시 열어 주세요.';
+  return false;
+ };
+ const openBox=o=>{box.hidden=!o;tab.setAttribute('aria-expanded',o);if(o){box.scrollIntoView({block:'start'});load()}};
+ tab.addEventListener('click',e=>{e.preventDefault();openBox(box.hidden)});
+ $('ibClose').addEventListener('click',()=>{openBox(false);tab.focus()});
+ $('ibOut').addEventListener('click',()=>{forget();$('admLink').focus()});
+ $('admLink').addEventListener('click',()=>{$('admErr').hidden=true;$('admKey').value='';dlg.showModal();$('admKey').focus()});
+ $('admCancel').addEventListener('click',()=>dlg.close());
+ $('admF').addEventListener('submit',async e=>{
+  e.preventDefault();
+  const go=$('admGo');go.disabled=true;go.textContent='확인 중…';
+  key=$('admKey').value;
+  const r=await load();
+  go.disabled=false;go.textContent='확인';
+  if(r===true){
+   sSet($('admRem').checked);
+   dlg.close();openBox(true);
+   clearInterval(timer);timer=setInterval(()=>{if(!document.hidden)load()},60000);
+  }else{
+   key='';
+   $('admErr').textContent=r==='locked'?'여러 번 틀려서 15분 동안 잠겼습니다.':r==='denied'?'비밀번호가 맞지 않습니다.':'연결하지 못했습니다. 잠시 뒤 다시 해 주세요.';
+   $('admErr').hidden=false;$('admKey').select();
+  }
+ });
+ if(key)load().then(ok=>{if(ok===true)timer=setInterval(()=>{if(!document.hidden)load()},60000)});
 })();
 }
 </script>
