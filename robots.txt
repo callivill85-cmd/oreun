@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://callivill85-cmd.github.io/oreun/sitemap.xml
